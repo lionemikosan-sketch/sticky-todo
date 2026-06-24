@@ -5,7 +5,10 @@
 
 ![Sticky TODO](./docs/screenshot.png)
 
-📦 [最新リリースをダウンロード](https://github.com/lionemikosan-sketch/sticky-todo/releases/latest)
+🌐 **[ブラウザで今すぐ試す（ライブデモ）](https://lionemikosan-sketch.github.io/sticky-todo/)** ／ 📦 [デスクトップ版をダウンロード](https://github.com/lionemikosan-sketch/sticky-todo/releases/latest)
+
+> ライブデモはブラウザ上で動く体験版です（データはブラウザのローカルストレージに保存）。
+> 「常に手前に表示」やウィンドウ操作などネイティブ機能はデスクトップ版（Electron）でのみ利用できます。
 
 ---
 

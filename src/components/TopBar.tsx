@@ -6,6 +6,9 @@ interface Props {
   onOpenSettings: () => void
 }
 
+/** True when running inside Electron (preload bridge present). */
+const isElectron = typeof window !== 'undefined' && !!window.electronAPI
+
 export function TopBar({ onOpenSettings }: Props) {
   const search = useStore((s) => s.search)
   const setSearch = useStore((s) => s.setSearch)
@@ -64,17 +67,20 @@ export function TopBar({ onOpenSettings }: Props) {
       </div>
 
       <div className="topbar__actions">
-        <button
-          className={'icon-btn' + (alwaysOnTop ? ' is-active' : '')}
-          onClick={toggleAlwaysOnTop}
-          title={alwaysOnTop ? '常に手前に表示: ON' : '常に手前に表示: OFF'}
-        >
-          <PinIcon />
-        </button>
+        {isElectron && (
+          <button
+            className={'icon-btn' + (alwaysOnTop ? ' is-active' : '')}
+            onClick={toggleAlwaysOnTop}
+            title={alwaysOnTop ? '常に手前に表示: ON' : '常に手前に表示: OFF'}
+          >
+            <PinIcon />
+          </button>
+        )}
         <button className="icon-btn" onClick={onOpenSettings} title="設定">
           <GearIcon />
         </button>
 
+        {isElectron && (
         <div className="topbar__window-controls">
           <button
             className="winbtn"
@@ -111,6 +117,7 @@ export function TopBar({ onOpenSettings }: Props) {
             </svg>
           </button>
         </div>
+        )}
       </div>
     </header>
   )
