@@ -5,7 +5,7 @@
 
 ![Sticky TODO](./docs/screenshot.png)
 
-> スクリーンショットは任意です（`docs/screenshot.png` を置くと表示されます）。
+📦 [最新リリースをダウンロード](https://github.com/lionemikosan-sketch/sticky-todo/releases/latest)
 
 ---
 
